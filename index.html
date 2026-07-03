@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission: Joel Bedard — A Call to the World's Brightest Minds</title>
+<meta name="description" content="An urgent call to doctors, scientists, and innovators worldwide to help Joel Bedard overcome advanced liver cirrhosis, portal hypertension, and massive splenomegaly.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+/* =============================================
+   ROOT DESIGN TOKENS — DEEP SPACE MEDICAL THEME
+   Art direction: Hope in the dark. Deep space
+   palette with warm golden life-light accents.
+   ============================================= */
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Satoshi', 'Inter', sans-serif;
+
+  /* Space dark surfaces */
+  --color-bg:             #080b10;
+  --color-surface:        #0d1117;
+  --color-surface-2:      #111720;
+  --color-surface-offset: #161d28;
+  --color-surface-offset-2: #1c2535;
+  --color-surface-dynamic: #212e42;
+  --color-divider:        #1e2d40;
+  --color-border:         #243248;
+
+  /* Text */
+  --color-text:           #e8edf5;
+  --color-text-muted:     #8fa4c2;
+  --color-text-faint:     #4a607a;
+  --color-text-inverse:   #080b10;
+
+  /* Teal — life / medical primary */
+  --color-primary:        #0fb8cc;
+  --color-primary-hover:  #0d9fb0;
+  --color-primary-active: #0b8797;
+  --color-primary-highlight: #0d2f38;
+
+  /* Gold — hope / action */
+  --color-gold:           #f5c842;
+  --color-gold-hover:     #e8b830;
+  --color-gold-active:    #d4a020;
+  --color-gold-highlight: #2a2000;
+
+  /* Warning/alert */
+  --color-warning:        #f59542;
+  --color-error:          #e85555;
+  --color-success:        #4cbb7f;
+
+  /* Type scale */
+  --text-xs:   clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl:  clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+
+  /* Spacing */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+
+  /* Radius */
+  --radius-sm: 0.375rem; --radius-md: 0.5rem;
+  --radius-lg: 0.75rem; --radius-xl: 1rem;
+  --radius-2xl: 1.5rem; --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3);
+  --shadow-md: 0 4px 16px oklch(0 0 0 / 0.4);
+  --shadow-lg: 0 12px 40px oklch(0 0 0 / 0.5);
+  --shadow-glow: 0 0 40px oklch(0.65 0.18 190 / 0.2);
+  --shadow-gold-glow: 0 0 40px oklch(0.82 0.16 85 / 0.25);
+
+  --content-narrow: 640px;
+  --content-default: 960px;
+  --content-wide: 1200px;
+}
+
+/* BASE */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100dvh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+h1,h2,h3,h4,h5 { text-wrap: balance; line-height: 1.15; }
+p, li { text-wrap: pretty; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+/* ==================== ANIMATED BACKGROUND ==================== */
+.bg-stars {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+.star {
+  position: absolute; border-radius: 50%;
+  background: white; animation: twinkle var(--dur, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes twinkle {
+  0%, 100% { opacity: var(--min-op, 0.1); transform: scale(1); }
+  50% { opacity: var(--max-op, 0.8); transform: scale(1.4); }
+}
+.nebula {
+  position: fixed; border-radius: 50%; filter: blur(80px);
+  pointer-events: none; z-index: 0;
+  animation: nebula-drift 20s ease-in-out infinite alternate;
+}
+@keyframes nebula-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -20px) scale(1.05); }
+}
+.nebula-1 {
+  width: 600px; height: 600px; top: -200px; left: -200px;
+  background: radial-gradient(circle, oklch(0.45 0.18 192 / 0.12) 0%, transparent 70%);
+}
+.nebula-2 {
+  width: 800px; height: 500px; top: 50%; right: -300px;
+  background: radial-gradient(circle, oklch(0.55 0.15 280 / 0.08) 0%, transparent 70%);
+  animation-duration: 25s; animation-direction: alternate-reverse;
+}
+.nebula-3 {
+  width: 500px; height: 500px; bottom: -100px; left: 30%;
+  background: radial-gradient(circle, oklch(0.65 0.16 85 / 0.06) 0%, transparent 70%);
+  animation-duration: 18s;
+}
+
+/* ==================== NAVIGATION ==================== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: var(--space-4) var(--space-8);
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(20px) saturate(1.5);
+  background: oklch(0.06 0.02 230 / 0.85);
+  border-bottom: 1px solid oklch(0.3 0.04 220 / 0.2);
+  transition: all var(--transition-interactive);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: var(--space-3);
+  font-family: var(--font-display); font-size: var(--text-lg);
+  font-weight: 600; color: var(--color-text); letter-spacing: 0.01em;
+}
+.nav-logo svg { flex-shrink: 0; }
+.logo-pulse {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 0 oklch(0.65 0.18 192 / 0.5);
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.65 0.18 192 / 0.5); }
+  70% { box-shadow: 0 0 0 12px oklch(0.65 0.18 192 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.65 0.18 192 / 0); }
+}
+.nav-links {
+  display: flex; gap: var(--space-6); list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted);
+  transition: color var(--transition-interactive);
+}
+.nav-links a:hover { color: var(--color-primary); }
+.nav-cta {
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-primary);
+  color: var(--color-text-inverse) !important;
+  border-radius: var(--radius-full);
+  font-weight: 600; font-size: var(--text-sm);
+  transition: background var(--transition-interactive),
+              box-shadow var(--transition-interactive),
+              transform var(--transition-interactive) !important;
+  box-shadow: 0 0 20px oklch(0.65 0.18 192 / 0.3);
+}
+.nav-cta:hover {
+  background: var(--color-primary-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px oklch(0.65 0.18 192 / 0.5) !important;
+  color: var(--color-text-inverse) !important;
+}
+.hamburger { display: none; color: var(--color-text); }
+
+/* ==================== SECTIONS SHARED ==================== */
+.section {
+  position: relative; z-index: 1;
+  padding: clamp(var(--space-16), 8vw, var(--space-24)) var(--space-4);
+}
+.container {
+  max-width: var(--content-wide);
+  margin-inline: auto; padding-inline: var(--space-8);
+}
+.container-narrow {
+  max-width: var(--content-default);
+  margin-inline: auto; padding-inline: var(--space-8);
+}
+
+/* Section labels */
+.section-label {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+.section-label::before {
+  content: ''; display: block; width: 24px; height: 1px;
+  background: var(--color-primary);
+}
+
+/* ==================== HERO ==================== */
+.hero {
+  min-height: 100dvh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: var(--space-24) var(--space-4) var(--space-16);
+  text-align: center; position: relative; z-index: 1;
+  overflow: hidden;
+}
+.hero-orbit {
+  position: absolute; inset: 0; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.orbit-ring {
+  position: absolute; border-radius: 50%; border: 1px solid;
+  animation: orbit-spin var(--duration, 20s) linear infinite;
+}
+.orbit-ring-1 {
+  width: min(600px, 90vw); height: min(600px, 90vw);
+  border-color: oklch(0.65 0.18 192 / 0.06);
+  --duration: 30s;
+}
+.orbit-ring-2 {
+  width: min(400px, 65vw); height: min(400px, 65vw);
+  border-color: oklch(0.82 0.16 85 / 0.08);
+  --duration: 20s; animation-direction: reverse;
+}
+.orbit-ring-3 {
+  width: min(800px, 110vw); height: min(800px, 110vw);
+  border-color: oklch(0.65 0.18 192 / 0.04);
+  --duration: 45s;
+}
+.orbit-dot {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 12px var(--color-primary);
+  top: 0; left: 50%; transform: translateX(-50%) translateY(-3px);
+}
+.orbit-dot-gold {
+  background: var(--color-gold);
+  box-shadow: 0 0 12px var(--color-gold);
+  top: 50%; left: 0; transform: translateY(-50%) translateX(-3px);
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: var(--space-3);
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--color-primary);
+  margin-bottom: var(--space-6);
+  background: oklch(0.65 0.18 192 / 0.1);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  border: 1px solid oklch(0.65 0.18 192 / 0.25);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 700; line-height: 1;
+  margin-bottom: var(--space-6);
+  background: linear-gradient(160deg,
+    #ffffff 0%,
+    #c8dff0 30%,
+    #0fb8cc 55%,
+    #f5c842 80%,
+    #ffffff 100%
+  );
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-title-glow 4s ease-in-out infinite alternate;
+}
+@keyframes hero-title-glow {
+  0% { filter: drop-shadow(0 0 20px oklch(0.65 0.18 192 / 0.3)); }
+  100% { filter: drop-shadow(0 0 40px oklch(0.82 0.16 85 / 0.4)); }
+}
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: var(--text-xl); font-weight: 400; font-style: italic;
+  color: var(--color-text-muted);
+  max-width: 700px; margin: 0 auto var(--space-10);
+  line-height: 1.5;
+}
+.hero-actions {
+  display: flex; flex-wrap: wrap; gap: var(--space-4);
+  justify-content: center; align-items: center;
+  margin-bottom: var(--space-16);
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  background: linear-gradient(135deg, var(--color-gold) 0%, #e8a000 100%);
+  color: #0d1117; font-weight: 700; font-size: var(--text-base);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 30px oklch(0.82 0.16 85 / 0.4), var(--shadow-md);
+  transition: transform var(--transition-interactive),
+              box-shadow var(--transition-interactive);
+  animation: gold-pulse 3s ease-in-out infinite;
+}
+@keyframes gold-pulse {
+  0%, 100% { box-shadow: 0 0 25px oklch(0.82 0.16 85 / 0.35), var(--shadow-md); }
+  50% { box-shadow: 0 0 50px oklch(0.82 0.16 85 / 0.6), var(--shadow-lg); }
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 60px oklch(0.82 0.16 85 / 0.7), var(--shadow-lg);
+}
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid oklch(0.65 0.18 192 / 0.4);
+  color: var(--color-primary); font-weight: 600; font-size: var(--text-base);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(8px);
+  background: oklch(0.65 0.18 192 / 0.08);
+  transition: all var(--transition-interactive);
+}
+.btn-secondary:hover {
+  background: oklch(0.65 0.18 192 / 0.15);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px oklch(0.65 0.18 192 / 0.25);
+}
+
+/* Hero stats */
+.hero-stats {
+  display: flex; flex-wrap: wrap; gap: var(--space-8);
+  justify-content: center;
+  padding: var(--space-6) var(--space-8);
+  background: oklch(0.06 0.02 230 / 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+}
+.hero-stat { text-align: center; }
+.hero-stat-value {
+  font-family: var(--font-display); font-size: var(--text-2xl);
+  font-weight: 700; color: var(--color-gold); line-height: 1;
+  display: block;
+}
+.hero-stat-label {
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-top: var(--space-1);
+}
+
+/* ==================== SCROLL INDICATOR ==================== */
+.scroll-indicator {
+  position: absolute; bottom: var(--space-8); left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+  color: var(--color-text-faint); font-size: var(--text-xs);
+  letter-spacing: 0.1em; text-transform: uppercase; animation: bounce-down 2s ease-in-out infinite;
+}
+@keyframes bounce-down {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ==================== CALL TO ACTION SECTION ==================== */
+.cta-section {
+  background: linear-gradient(180deg,
+    var(--color-bg) 0%,
+    var(--color-surface) 40%,
+    var(--color-surface-2) 100%
+  );
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.cta-banner {
+  text-align: center; padding: var(--space-6) var(--space-8);
+  background: linear-gradient(135deg,
+    oklch(0.65 0.18 192 / 0.12) 0%,
+    oklch(0.82 0.16 85 / 0.08) 100%
+  );
+  border-radius: var(--radius-2xl);
+  border: 1px solid oklch(0.65 0.18 192 / 0.2);
+  margin-bottom: var(--space-10);
+  position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg,
+    transparent 0%, oklch(0.65 0.18 192 / 0.05) 50%, transparent 100%
+  );
+  animation: scan-line 4s linear infinite;
+}
+@keyframes scan-line {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.cta-title {
+  font-family: var(--font-display); font-size: var(--text-3xl);
+  font-weight: 700; margin-bottom: var(--space-4);
+  background: linear-gradient(135deg, var(--color-gold), var(--color-primary));
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.cta-text {
+  font-size: var(--text-lg); color: var(--color-text-muted);
+  max-width: 720px; margin: 0 auto var(--space-8); line-height: 1.7;
+}
+.cta-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-6); margin-top: var(--space-10);
+}
+.cta-card {
+  padding: var(--space-8); border-radius: var(--radius-xl);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-interactive);
+  position: relative; overflow: hidden;
+}
+.cta-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--card-glow, transparent);
+  opacity: 0; transition: opacity var(--transition-interactive);
+  border-radius: inherit;
+}
+.cta-card:hover::before { opacity: 1; }
+.cta-card:hover {
+  border-color: var(--card-accent, var(--color-primary));
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.cta-card.type-doctor {
+  --card-accent: var(--color-primary);
+  --card-glow: radial-gradient(ellipse at top, oklch(0.65 0.18 192 / 0.08), transparent 60%);
+}
+.cta-card.type-scientist {
+  --card-accent: var(--color-gold);
+  --card-glow: radial-gradient(ellipse at top, oklch(0.82 0.16 85 / 0.08), transparent 60%);
+}
+.cta-card.type-innovator {
+  --card-accent: #a86fdf;
+  --card-glow: radial-gradient(ellipse at top, oklch(0.6 0.16 290 / 0.08), transparent 60%);
+}
+.cta-card-icon {
+  width: 52px; height: 52px; border-radius: var(--radius-xl);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--space-4); position: relative; z-index: 1;
+}
+.cta-card-icon.teal { background: oklch(0.65 0.18 192 / 0.15); color: var(--color-primary); }
+.cta-card-icon.gold { background: oklch(0.82 0.16 85 / 0.15); color: var(--color-gold); }
+.cta-card-icon.purple { background: oklch(0.6 0.16 290 / 0.15); color: #a86fdf; }
+.cta-card-title {
+  font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-2);
+  position: relative; z-index: 1;
+}
+.cta-card-text {
+  font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.7;
+  max-width: 100%; position: relative; z-index: 1;
+}
+.cta-contact {
+  margin-top: var(--space-10); padding: var(--space-8);
+  background: var(--color-surface);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-primary);
+  box-shadow: 0 0 40px oklch(0.65 0.18 192 / 0.15);
+  text-align: center;
+}
+.cta-contact-title {
+  font-family: var(--font-display); font-size: var(--text-xl);
+  margin-bottom: var(--space-4); color: var(--color-primary);
+}
+.cta-email {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-lg); font-weight: 600;
+  color: var(--color-gold); padding: var(--space-3) var(--space-6);
+  background: oklch(0.82 0.16 85 / 0.1);
+  border: 1px solid oklch(0.82 0.16 85 / 0.3);
+  border-radius: var(--radius-full); margin-top: var(--space-4);
+  transition: all var(--transition-interactive);
+}
+.cta-email:hover {
+  background: oklch(0.82 0.16 85 / 0.2);
+  box-shadow: 0 0 30px oklch(0.82 0.16 85 / 0.3);
+}
+
+/* ==================== HEALTH STATUS SECTION ==================== */
+.health-section { background: var(--color-surface); }
+.health-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--space-6); margin-top: var(--space-10);
+}
+.health-card {
+  padding: var(--space-8); border-radius: var(--radius-xl);
+  background: var(--color-surface-2); border: 1px solid var(--color-border);
+  transition: all var(--transition-interactive);
+}
+.health-card:hover {
+  border-color: var(--card-border, var(--color-border));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.health-card.status-warning { --card-border: var(--color-warning); }
+.health-card.status-critical { --card-border: var(--color-error); }
+.health-card.status-moderate { --card-border: var(--color-primary); }
+.health-card.status-note { --card-border: var(--color-text-faint); }
+.health-card-header {
+  display: flex; align-items: flex-start; gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 6px;
+}
+.status-dot.critical { background: var(--color-error); box-shadow: 0 0 8px var(--color-error); }
+.status-dot.warning { background: var(--color-warning); box-shadow: 0 0 8px var(--color-warning); }
+.status-dot.moderate { background: var(--color-primary); box-shadow: 0 0 8px var(--color-primary); }
+.status-dot.note { background: var(--color-text-faint); }
+.health-card-organ {
+  font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--color-text-faint); margin-bottom: var(--space-1);
+}
+.health-card-title {
+  font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-1);
+}
+.health-card-value {
+  font-family: var(--font-display); font-size: var(--text-xl);
+  font-weight: 600; color: var(--color-warning);
+}
+.health-card-body {
+  font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.75;
+}
+.health-card-body strong { color: var(--color-text); font-weight: 600; }
+.health-tag {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full); font-size: var(--text-xs);
+  font-weight: 600; margin: var(--space-1);
+}
+.health-tag.critical {
+  background: oklch(0.55 0.2 25 / 0.15); color: var(--color-error);
+  border: 1px solid oklch(0.55 0.2 25 / 0.3);
+}
+.health-tag.warning {
+  background: oklch(0.68 0.18 52 / 0.15); color: var(--color-warning);
+  border: 1px solid oklch(0.68 0.18 52 / 0.3);
+}
+.health-tag.info {
+  background: oklch(0.65 0.18 192 / 0.1); color: var(--color-primary);
+  border: 1px solid oklch(0.65 0.18 192 / 0.25);
+}
+.medical-visual {
+  grid-column: 1 / -1; padding: var(--space-8);
+  background: linear-gradient(135deg, var(--color-surface-2), var(--color-surface-offset));
+  border-radius: var(--radius-xl); border: 1px solid var(--color-border);
+  display: flex; flex-direction: column; gap: var(--space-6);
+}
+.doppler-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4); margin-top: var(--space-6);
+}
+.doppler-item {
+  padding: var(--space-5); background: var(--color-surface);
+  border-radius: var(--radius-lg); border: 1px solid var(--color-border);
+  position: relative; overflow: hidden;
+}
+.doppler-label {
+  font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--color-text-faint); margin-bottom: var(--space-2);
+}
+.doppler-value {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  font-weight: 700; color: var(--color-primary);
+}
+.doppler-prev { font-size: var(--text-xs); color: var(--color-text-faint); margin-top: var(--space-1); }
+.doppler-bar {
+  height: 3px; background: var(--color-surface-dynamic); border-radius: var(--radius-full);
+  margin-top: var(--space-3); overflow: hidden;
+}
+.doppler-bar-fill {
+  height: 100%; border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-gold));
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.trend-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: var(--text-xs); padding: 2px 8px;
+  border-radius: var(--radius-full); font-weight: 600;
+  float: right; margin-top: -2px;
+}
+.trend-down { background: oklch(0.55 0.2 25 / 0.15); color: var(--color-error); }
+.trend-stable { background: oklch(0.65 0.18 192 / 0.1); color: var(--color-primary); }
+
+/* ==================== INNOVATIONS WEB ==================== */
+.innovations-section {
+  background: linear-gradient(180deg, var(--color-surface-2) 0%, var(--color-bg) 100%);
+}
+.innovations-intro {
+  max-width: 700px; margin: 0 auto var(--space-12); text-align: center;
+}
+.innovations-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6); margin-top: var(--space-8);
+}
+.innovation-card {
+  padding: var(--space-8); border-radius: var(--radius-xl);
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  transition: all 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative; overflow: hidden;
+  cursor: default;
+}
+.innovation-card::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--card-color-a), var(--card-color-b));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.innovation-card:hover::after { transform: scaleX(1); }
+.innovation-card:hover {
+  border-color: color-mix(in oklch, var(--card-color-a) 40%, var(--color-border));
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px oklch(0 0 0 / 0.4);
+}
+.innovation-card.stem-cells {
+  --card-color-a: #4cbb7f; --card-color-b: #0fb8cc;
+}
+.innovation-card.tips {
+  --card-color-a: #0fb8cc; --card-color-b: #5591c7;
+}
+.innovation-card.mitochondria {
+  --card-color-a: #f5c842; --card-color-b: #f59542;
+}
+.innovation-card.ans {
+  --card-color-a: #a86fdf; --card-color-b: #dd6974;
+}
+.innovation-card.fulvic {
+  --card-color-a: #6daa45; --card-color-b: #f5c842;
+}
+.innovation-card.microbiome {
+  --card-color-a: #f59542; --card-color-b: #a86fdf;
+}
+.innovation-card.nad {
+  --card-color-a: #0fb8cc; --card-color-b: #4cbb7f;
+}
+.innovation-card.exosomes {
+  --card-color-a: #a86fdf; --card-color-b: #0fb8cc;
+}
+.innovation-card.ai-medicine {
+  --card-color-a: #5591c7; --card-color-b: #a86fdf;
+}
+.innovation-number {
+  font-family: var(--font-display); font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 700; line-height: 1;
+  background: linear-gradient(135deg, var(--card-color-a), var(--card-color-b));
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.2; position: absolute; top: var(--space-4); right: var(--space-6);
+}
+.innovation-icon {
+  width: 48px; height: 48px; border-radius: var(--radius-lg);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--space-5);
+  background: linear-gradient(135deg,
+    color-mix(in oklch, var(--card-color-a) 20%, transparent),
+    color-mix(in oklch, var(--card-color-b) 20%, transparent)
+  );
+  color: var(--card-color-a);
+}
+.innovation-title {
+  font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-2);
+}
+.innovation-subtitle {
+  font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--card-color-a); margin-bottom: var(--space-4); font-weight: 600;
+}
+.innovation-body {
+  font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.75;
+}
+.innovation-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.innovation-tag {
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-full);
+  font-size: var(--text-xs); font-weight: 600;
+  background: color-mix(in oklch, var(--card-color-a) 12%, transparent);
+  color: var(--card-color-a);
+  border: 1px solid color-mix(in oklch, var(--card-color-a) 25%, transparent);
+}
+/* Featured wide card */
+.innovation-card.featured-wide {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8);
+}
+.featured-wide-content { }
+.featured-wide-visual {
+  background: linear-gradient(135deg,
+    var(--color-surface-2) 0%, var(--color-surface-offset) 100%
+  );
+  border-radius: var(--radius-lg); padding: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-4);
+  border: 1px solid var(--color-border);
+}
+.molecule-visual {
+  display: flex; align-items: center; justify-content: center;
+  height: 200px; position: relative;
+}
+.molecule-center {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: radial-gradient(circle, var(--color-gold), oklch(0.82 0.16 85 / 0.3));
+  display: flex; align-items: center; justify-content: center;
+  color: #0d1117; font-weight: 700; font-size: var(--text-xs);
+  box-shadow: 0 0 30px oklch(0.82 0.16 85 / 0.5);
+  position: relative; z-index: 2; text-align: center; line-height: 1.2;
+}
+.molecule-orbit {
+  position: absolute; border-radius: 50%; border: 1px dashed;
+  animation: molecule-spin var(--mol-dur, 8s) linear infinite;
+}
+.mol-orbit-1 { width: 120px; height: 120px; border-color: oklch(0.65 0.18 192 / 0.3); --mol-dur: 8s; }
+.mol-orbit-2 { width: 170px; height: 170px; border-color: oklch(0.82 0.16 85 / 0.2); --mol-dur: 12s; animation-direction: reverse; }
+.mol-orbit-3 { width: 210px; height: 80px; border-color: oklch(0.6 0.16 290 / 0.2); --mol-dur: 6s; }
+.molecule-node {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  top: -5px; left: 50%; transform: translateX(-50%);
+}
+.mol-node-teal { background: var(--color-primary); box-shadow: 0 0 8px var(--color-primary); }
+.mol-node-gold { background: var(--color-gold); box-shadow: 0 0 8px var(--color-gold); }
+.mol-node-purple { background: #a86fdf; box-shadow: 0 0 8px #a86fdf; }
+@keyframes molecule-spin { to { transform: rotate(360deg); } }
+
+/* ==================== ARXIV / RESEARCH HIGHLIGHTS ==================== */
+.research-section { background: var(--color-surface); }
+.research-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-5); margin-top: var(--space-8);
+}
+.research-card {
+  padding: var(--space-6); background: var(--color-surface-2);
+  border-radius: var(--radius-xl); border: 1px solid var(--color-border);
+  transition: all var(--transition-interactive);
+  display: flex; flex-direction: column; gap: var(--space-3);
+}
+.research-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+.research-source {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); color: var(--color-text-faint);
+  text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;
+}
+.research-source-badge {
+  padding: 2px 8px; border-radius: var(--radius-full);
+  background: oklch(0.65 0.18 192 / 0.15); color: var(--color-primary);
+  font-size: 10px; font-weight: 700;
+}
+.research-card-title {
+  font-size: var(--text-base); font-weight: 700; line-height: 1.4;
+  color: var(--color-text);
+}
+.research-card-excerpt {
+  font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.7;
+  flex: 1;
+}
+.research-relevance {
+  font-size: var(--text-xs); color: var(--color-gold); font-weight: 600;
+  padding: var(--space-2) var(--space-3);
+  background: oklch(0.82 0.16 85 / 0.08); border-radius: var(--radius-md);
+  border-left: 2px solid var(--color-gold);
+}
+
+/* ==================== TIMELINE OF HOPE ==================== */
+.hope-section {
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface) 100%);
+}
+.timeline {
+  position: relative; max-width: 700px; margin: var(--space-12) auto 0;
+  padding-left: var(--space-8);
+}
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-gold), var(--color-primary));
+  border-radius: var(--radius-full);
+}
+.timeline-item {
+  position: relative; padding-bottom: var(--space-10);
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: calc(-1 * var(--space-8) - 6px);
+  top: 4px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--color-primary);
+  border: 2px solid var(--color-bg);
+  box-shadow: 0 0 12px var(--color-primary);
+  transition: all var(--transition-interactive);
+}
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.4);
+  box-shadow: 0 0 20px var(--color-primary);
+}
+.timeline-phase {
+  font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--color-primary); font-weight: 700; margin-bottom: var(--space-2);
+}
+.timeline-title {
+  font-family: var(--font-display); font-size: var(--text-xl);
+  font-weight: 600; margin-bottom: var(--space-3);
+}
+.timeline-body {
+  font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.75;
+}
+
+/* ==================== NIRMATA / PARTNERS SECTION ==================== */
+.partners-section { background: var(--color-surface-2); }
+.partners-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-5); margin-top: var(--space-8);
+}
+.partner-card {
+  padding: var(--space-6); background: var(--color-surface);
+  border-radius: var(--radius-xl); border: 1px solid var(--color-border);
+  text-align: center; transition: all var(--transition-interactive);
+}
+.partner-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 30px oklch(0.65 0.18 192 / 0.15);
+  transform: translateY(-3px);
+}
+.partner-card-name {
+  font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-2);
+  color: var(--color-primary);
+}
+.partner-card-desc {
+  font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6;
+}
+
+/* ==================== FINAL CTA ==================== */
+.final-cta {
+  text-align: center; padding: var(--space-24) var(--space-8);
+  background: radial-gradient(ellipse at center, oklch(0.65 0.18 192 / 0.08) 0%, transparent 70%);
+  position: relative; z-index: 1;
+}
+.final-cta-title {
+  font-family: var(--font-display); font-size: var(--text-3xl);
+  font-weight: 700; margin-bottom: var(--space-6);
+  max-width: 700px; margin-inline: auto;
+}
+.final-cta-text {
+  font-size: var(--text-lg); color: var(--color-text-muted);
+  max-width: 600px; margin: 0 auto var(--space-10); line-height: 1.7;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+  padding: var(--space-10) var(--space-8);
+  border-top: 1px solid var(--color-border);
+  text-align: center; position: relative; z-index: 1;
+  background: var(--color-surface);
+}
+.footer-text {
+  font-size: var(--text-sm); color: var(--color-text-faint);
+  max-width: 600px; margin: 0 auto; line-height: 1.7;
+}
+
+/* ==================== SECTION HEADERS ==================== */
+.section-header { margin-bottom: var(--space-12); }
+.section-header.centered { text-align: center; }
+.section-title {
+  font-family: var(--font-display); font-size: var(--text-3xl);
+  font-weight: 700; line-height: 1.1;
+  margin-bottom: var(--space-4);
+}
+.section-title span.highlight {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-gold));
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.section-desc {
+  font-size: var(--text-lg); color: var(--color-text-muted); line-height: 1.7;
+  max-width: 640px;
+}
+.section-header.centered .section-desc { margin-inline: auto; }
+
+/* ==================== SCROLL REVEAL ==================== */
+.fade-in {
+  opacity: 1;
+}
+@supports (animation-timeline: scroll()) {
+  .fade-in {
+    opacity: 0;
+    animation: reveal-fade linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+}
+@keyframes reveal-fade { to { opacity: 1; } }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .innovations-grid { grid-template-columns: 1fr 1fr; }
+  .innovation-card.featured-wide { grid-column: 1 / -1; grid-template-columns: 1fr; }
+  .research-grid { grid-template-columns: 1fr 1fr; }
+  .health-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .innovations-grid { grid-template-columns: 1fr; }
+  .research-grid { grid-template-columns: 1fr; }
+  .doppler-grid { grid-template-columns: 1fr 1fr; }
+  .container, .container-narrow { padding-inline: var(--space-5); }
+  .nav { padding: var(--space-4) var(--space-5); }
+  .hero-title { letter-spacing: -0.02em; }
+  .cta-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .doppler-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: var(--space-6); padding: var(--space-5); }
+  .partners-grid { grid-template-columns: 1fr; }
+}
+
+/* ==================== URGENCY BANNER ==================== */
+.urgency-banner {
+  background: linear-gradient(90deg,
+    oklch(0.55 0.2 25 / 0.15) 0%,
+    oklch(0.68 0.18 52 / 0.15) 50%,
+    oklch(0.55 0.2 25 / 0.15) 100%
+  );
+  border: 1px solid oklch(0.68 0.18 52 / 0.3);
+  border-radius: var(--radius-xl); padding: var(--space-5) var(--space-8);
+  display: flex; align-items: center; gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+.urgency-icon { color: var(--color-warning); flex-shrink: 0; animation: urgency-pulse 2s ease-in-out infinite; }
+@keyframes urgency-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.urgency-text { font-size: var(--text-sm); color: var(--color-warning); font-weight: 600; }
+.urgency-sub { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }
+
+/* Custom scrollspy highlight */
+.nav-links a.active { color: var(--color-primary); }
+</style>
+</head>
+<body>
+
+<!-- Background: Stars + Nebula -->
+<div class="bg-stars" id="stars-container"></div>
+<div class="nebula nebula-1"></div>
+<div class="nebula nebula-2"></div>
+<div class="nebula nebula-3"></div>
+
+<!-- Navigation -->
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-logo">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.3"/>
+      <circle cx="16" cy="16" r="8" fill="none" stroke="#0fb8cc" stroke-width="1.5"/>
+      <path d="M16 8 L16 24 M8 16 L24 16" stroke="#f5c842" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="16" cy="16" r="3" fill="#0fb8cc"/>
+    </svg>
+    <span>Mission: Joel</span>
+    <div class="logo-pulse"></div>
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#call-to-action">Call to Action</a></li>
+    <li><a href="#health-status">Joel's Battle</a></li>
+    <li><a href="#innovations">Art of the Possible</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Now</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu" id="hamburger">
+    <i data-lucide="menu" width="24" height="24"></i>
+  </button>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-orbit">
+    <div class="orbit-ring orbit-ring-3"></div>
+    <div class="orbit-ring orbit-ring-1">
+      <div class="orbit-dot"></div>
+    </div>
+    <div class="orbit-ring orbit-ring-2">
+      <div class="orbit-dot orbit-dot-gold"></div>
+    </div>
+  </div>
+
+  <div class="hero-eyebrow">
+    <i data-lucide="heart-pulse" width="14" height="14"></i>
+    An Urgent Human Mission — July 2026
+  </div>
+
+  <h1 class="hero-title">Joel Bedard</h1>
+  <p class="hero-subtitle">
+    A call to the world's most brilliant doctors, scientists, and innovators —
+        to unite in finding a medical solution for one of the most remarkable minds
+        and innovators on the planet. Joel has deployed category-defining innovations
+        currently helping millions of people, selflessly sacrificing for the betterment
+        of humankind. Now it's our turn — to unite and impact the betterment of Joel Bedard.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#call-to-action" class="btn-primary">
+      <i data-lucide="zap" width="18" height="18"></i>
+      Answer the Call
+    </a>
+    <a href="#health-status" class="btn-secondary">
+      <i data-lucide="file-heart" width="18" height="18"></i>
+      Understand Joel's Situation
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-value">26.2cm</span>
+      <span class="hero-stat-label">Spleen Size (Massive)</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-value">18.6cm</span>
+      <span class="hero-stat-label">Liver Size (Enlarged)</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-value">TIPS</span>
+      <span class="hero-stat-label">Shunt Stenosis Detected</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-value">9+</span>
+      <span class="hero-stat-label">Innovation Pathways</span>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" aria-hidden="true">
+    <i data-lucide="chevrons-down" width="20" height="20"></i>
+    <span>Scroll to Learn More</span>
+  </div>
+</section>
+
+<!-- ==================== CALL TO ACTION ==================== -->
+<section class="section cta-section" id="call-to-action" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-banner">
+      <div class="section-label">The Mission</div>
+      <h2 class="cta-title" id="cta-heading">A Call to Brilliant Minds</h2>
+      <p class="cta-text">
+        Joel Bedard is one of the world's most remarkable innovators — a builder, a visionary,
+        and a person who has directly impacted the betterment of humankind through technology.
+        He has selflessly given his genius to the world. Now the world's greatest scientific
+        minds have an opportunity to give back. We are reaching beyond conventional walls
+        to find the one doctor, scientist, or innovator who sees what others haven't.
+        <strong style="color: var(--color-text);">That person might be you.</strong>
+      </p>
+    </div>
+
+    <div class="urgency-banner">
+      <div class="urgency-icon"><i data-lucide="alert-triangle" width="24" height="24"></i></div>
+      <div>
+        <div class="urgency-text">TIPS Shunt Stenosis Confirmed — Interval decrease in distal TIPS and right hepatic vein velocity</div>
+        <div class="urgency-sub">Latest Doppler ultrasound (2026) shows declining flow in the distal shunt segment, requiring urgent evaluation by an expert interventional radiologist or hepatologist.</div>
+      </div>
+    </div>
+
+    <div class="cta-cards">
+      <div class="cta-card type-doctor">
+        <div class="cta-card-icon teal">
+          <i data-lucide="stethoscope" width="24" height="24"></i>
+        </div>
+        <h3 class="cta-card-title">Brilliant Doctors & Hepatologists</h3>
+        <p class="cta-card-text">
+          If you specialize in advanced liver disease, portal hypertension, interventional radiology, 
+          TIPS management, or transplant hepatology — Joel needs your expertise. His case is complex, 
+          urgent, and demands someone who thinks beyond the textbook. We are looking for the physician 
+          who will see the full picture and chart a new course.
+        </p>
+      </div>
+      <div class="cta-card type-scientist">
+        <div class="cta-card-icon gold">
+          <i data-lucide="flask-conical" width="24" height="24"></i>
+        </div>
+        <h3 class="cta-card-title">Scientists & Researchers</h3>
+        <p class="cta-card-text">
+          Are you working on stem cell therapy for liver cirrhosis? Exosome-based regeneration?
+          Mitochondrial rescue protocols? NAD+ hepatic regeneration? Gut microbiome restoration in 
+          cirrhosis? Your bench work could save a life. Joel's case represents a real-world 
+          opportunity to translate your research into direct human impact.
+        </p>
+      </div>
+      <div class="cta-card type-innovator">
+        <div class="cta-card-icon purple">
+          <i data-lucide="lightbulb" width="24" height="24"></i>
+        </div>
+        <h3 class="cta-card-title">Innovators & Technology Pioneers</h3>
+        <p class="cta-card-text">
+          Whether you're building AI-driven diagnostics, next-gen bioartificial liver systems,
+          precision ANS monitoring technology, or regenerative biologics — bring your vision to
+          bear on Joel's situation. Nirmata Holdings stands ready to collaborate, co-invest,
+          and champion breakthrough approaches that can change Joel's trajectory.
+        </p>
+      </div>
+    </div>
+
+    <div class="cta-contact" id="contact">
+      <div class="section-label" style="justify-content: center;">Reach Out Now</div>
+      <h3 class="cta-contact-title">If You Can Help Joel — Please Connect</h3>
+      <p style="color: var(--color-text-muted); font-size: var(--text-sm); max-width: 500px; margin: 0 auto var(--space-4);">
+        We are actively seeking consultations, second opinions, experimental protocol discussions, 
+        and partnership conversations with any qualified professional who believes they can 
+        contribute to Joel's recovery.
+      </p>
+      <a href="mailto:ben.oleary@thingktangk.com?subject=Joel%20Bedard%20-%20I%20Can%20Help&body=I%20have%20reviewed%20Joel's%20case%20and%20would%20like%20to%20discuss%20how%20I%20can%20help.%20My%20area%20of%20expertise%20is:" class="cta-email">
+        <i data-lucide="mail" width="18" height="18"></i>
+        ben.oleary@thingktangk.com
+      </a>
+      <p style="font-size: var(--text-xs); color: var(--color-text-faint); margin-top: var(--space-4);">
+        Via Nirmata Holdings — Joel's partners at his side
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HEALTH STATUS ==================== -->
+<section class="section health-section" id="health-status" aria-labelledby="health-heading">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Medical Profile</div>
+      <h2 class="section-title" id="health-heading">
+        What <span class="highlight">Joel is Facing</span>
+      </h2>
+      <p class="section-desc">
+        Joel's latest imaging and Doppler ultrasound studies reveal a complex cascade of 
+        interconnected conditions rooted in advanced liver disease and portal hypertension. 
+        Every finding below is drawn directly from his most recent diagnostic results.
+      </p>
+    </div>
+
+    <div class="health-grid fade-in">
+
+      <!-- TIPS Stenosis — Critical -->
+      <div class="health-card status-critical">
+        <div class="health-card-header">
+          <div class="status-dot critical"></div>
+          <div>
+            <div class="health-card-organ">Shunt</div>
+            <div class="health-card-title">TIPS Shunt Stenosis</div>
+            <div class="health-card-value">Distal velocity ↓ to 80.1 cm/s (was 163)</div>
+          </div>
+        </div>
+        <div class="health-card-body">
+          <p>A Transjugular Intrahepatic Portosystemic Shunt (TIPS) is a life-critical bypass channel
+          through the liver connecting portal vein to hepatic vein to relieve dangerous portal 
+          hypertension. Joel has had a TIPS placed, and now the latest Doppler shows a significant
+          <strong>interval decrease in velocity</strong> at the distal (RHV) end of the shunt — from
+          163 cm/s previously to just 80.1 cm/s.</p>
+          <br>
+          <p>This pattern — decreasing velocity, especially at the distal end — is a hallmark of 
+          <strong>TIPS stenosis or early occlusion</strong>, which can allow portal hypertension to 
+          re-escalate, driving bleeding risk, ascites, and organ stress. Urgent shunt revision evaluation 
+          (angioplasty with 94% technical success rate in outpatient IR) is indicated.</p>
+          <br>
+          <div>
+            <span class="health-tag critical">Urgent Evaluation Needed</span>
+            <span class="health-tag warning">Revision Indicated</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Massive Splenomegaly -->
+      <div class="health-card status-critical">
+        <div class="health-card-header">
+          <div class="status-dot critical"></div>
+          <div>
+            <div class="health-card-organ">Spleen</div>
+            <div class="health-card-title">Massive Splenomegaly</div>
+            <div class="health-card-value">26.2 cm — Massively Enlarged</div>
+          </div>
+        </div>
+        <div class="health-card-body">
+          <p>A normal adult spleen measures up to 12 cm. Joel's spleen measures 
+          <strong>26.2 cm</strong> — more than double the upper limit of normal and well into the 
+          "massive splenomegaly" category (defined as &gt;20 cm). This is driven by chronic portal 
+          hypertension, which creates congestion and forces the spleen to compensate.</p>
+          <br>
+          <p>Massive splenomegaly causes <strong>hypersplenism</strong> (destruction of red blood cells,
+          white blood cells, and platelets), abdominal discomfort, and satiety impairment. 
+          It represents portal hypertension that has been present and progressively worsening.
+          The report notes this is <em>similar to prior</em>, indicating persistence.</p>
+          <br>
+          <div>
+            <span class="health-tag critical">2× Normal Size</span>
+            <span class="health-tag warning">Hypersplenism Risk</span>
+            <span class="health-tag info">Similar to Prior</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liver Cirrhotic Morphology -->
+      <div class="health-card status-warning">
+        <div class="health-card-header">
+          <div class="status-dot warning"></div>
+          <div>
+            <div class="health-card-organ">Liver</div>
+            <div class="health-card-title">Cirrhotic Morphology</div>
+            <div class="health-card-value">18.6 cm, Borderline Enlarged</div>
+          </div>
+        </div>
+        <div class="health-card-body">
+          <p>The Doppler study's impression confirms <strong>cirrhotic morphology</strong> with 
+          <strong>no focal hepatic lesion identified</strong> — an important finding as it rules out 
+          hepatocellular carcinoma (HCC) at this time. However, the liver measures 18.6 cm — borderline 
+          enlarged — with mildly coarsened echotexture and increased parenchymal echogenicity, both 
+          classic signs of fibrosis and scarring.</p>
+          <br>
+          <p>The liver's architecture has been remodeled by fibrosis. Portal blood flow is being 
+          redirected through collateral vessels (including the recanalized paraumbilical vein), 
+          indicating the liver's normal blood processing is severely compromised.</p>
+          <br>
+          <div>
+            <span class="health-tag warning">Cirrhotic Pattern Confirmed</span>
+            <span class="health-tag info">No HCC Detected</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recanalized Paraumbilical Vein -->
+      <div class="health-card status-warning">
+        <div class="health-card-header">
+          <div class="status-dot warning"></div>
+          <div>
+            <div class="health-card-organ">Vascular</div>
+            <div class="health-card-title">Recanalized Paraumbilical Vein</div>
+            <div class="health-card-value">Present — Portal Hypertension Sequela</div>
+          </div>
+        </div>
+        <div class="health-card-body">
+          <p>The recanalized (reopened) paraumbilical vein is a major finding that signifies 
+          <strong>severe, established portal hypertension</strong>. This vessel, normally closed after 
+          birth, reopens under extreme portal pressure as a collateral escape route for blood that 
+          cannot flow normally through the liver. Sometimes called a "caput medusae" sign.</p>
+          <br>
+          <p>This finding, combined with massive splenomegaly, represents the full sequela of portal
+          hypertension syndrome. The TIPS was placed precisely to relieve this pressure — but with 
+          the shunt now showing stenosis, these collateral pathways face increasing burden.</p>
+          <br>
+          <div>
+            <span class="health-tag warning">Portal HTN Marker</span>
+            <span class="health-tag warning">Similar to Prior Study</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Porta Hepatis Lymph Node -->
+      <div class="health-card status-moderate">
+        <div class="health-card-header">
+          <div class="status-dot moderate"></div>
+          <div>
+            <div class="health-card-organ">Lymph Node</div>
+            <div class="health-card-title">Enlarged Porta Hepatis Node</div>
+            <div class="health-card-value">1.7 cm — Requires Monitoring</div>
+          </div>
+        </div>
+        <div class="health-card-body">
+          <p>A suspected porta hepatis lymph node measuring <strong>1.7 cm</strong> has been noted.
+          Research shows that enlarged abdominal lymph nodes are found in up to 50% of end-stage
+          cirrhosis patients, and in the absence of other malignancy markers, these typically represent 
+          <strong>reactive hyperplasia</strong> — a benign inflammatory response — rather than cancer.
+          However, this requires continued surveillance.</p>
+          <br>
+          <p>Hepatic lymph nodes drain the liver, gallbladder, and bile ducts. Enlargement here often 
+          reflects the body's ongoing immune response to chronic liver inflammation and the 
+          hemodynamic disturbance of portal hypertension.</p>
+          <br>
+          <div>
+            <span class="health-tag info">Likely Reactive</span>
+            <span class="health-tag info">Monitor Closely</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Autonomic Nervous System Impact -->
+      <div class="health-card status-moderate">
+        <div class="health-card-header">
+          <div class="status-dot moderate"></div>
+          <div>
+            <div class="health-card-organ">Autonomic Nervous System</div>
+            <div class="health-card-title">ANS Dysfunction Risk</div>
+            <div class="health-card-value">Likely Reduced HRV — Needs Testing</div>
+          </div>
+        </div>
+        <div class="health-card-body">
+          <p>Research confirms that <strong>60-70% of cirrhosis patients</strong> have autonomic 
+          dysfunction — specifically reduced heart rate variability (HRV) — and that it worsens 
+          with disease severity. This "cirrhotic cardiomyopathy" and ANS disruption affects 
+          cardiovascular regulation, medication response, quality of life, and surgical risk.</p>
+          <br>
+          <p>Comprehensive ANS testing (available via <strong>PhysioPS.ai</strong>) would quantify 
+          Joel's parasympathetic and sympathetic balance, providing a critical layer of data for 
+          treatment optimization and risk stratification. ANS health is a modifiable target 
+          through breathing protocols, vagal nerve stimulation, and targeted supplementation.</p>
+          <br>
+          <div>
+            <span class="health-tag info">PhysioPS Testing Recommended</span>
+            <span class="health-tag info">HRV Monitoring Needed</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Doppler Flow Data -->
+    <div class="medical-visual fade-in" style="margin-top: var(--space-8);">
+      <div>
+        <div class="section-label">Latest Doppler Ultrasound Data</div>
+        <h3 style="font-family: var(--font-display); font-size: var(--text-xl);">
+          Portal Vein & TIPS Blood Flow Velocities
+        </h3>
+        <p style="color: var(--color-text-muted); font-size: var(--text-sm); margin-top: var(--space-2);">
+          Color and spectral Doppler evaluation of portal veins, TIPS shunt, hepatic veins, 
+          splenic vein, hepatic artery, and inferior vena cava. Key finding: interval decrease 
+          in distal TIPS and right hepatic vein velocity — consistent with shunt stenosis.
+        </p>
+      </div>
+      <div class="doppler-grid">
+        <div class="doppler-item">
+          <div class="doppler-label">Main Portal Vein</div>
+          <div class="doppler-value">61 cm/s <span class="trend-badge trend-stable">↑ Stable</span></div>
+          <div class="doppler-prev">Previously: 58 cm/s</div>
+          <div class="doppler-bar"><div class="doppler-bar-fill" style="width: 75%"></div></div>
+        </div>
+        <div class="doppler-item">
+          <div class="doppler-label">Right Portal Vein</div>
+          <div class="doppler-value">22 cm/s <span class="trend-badge trend-down">↓ Decreased</span></div>
+          <div class="doppler-prev">Previously: 31 cm/s</div>
+          <div class="doppler-bar"><div class="doppler-bar-fill" style="width: 27%"></div></div>
+        </div>
+        <div class="doppler-item">
+          <div class="doppler-label">TIPS Shunt (Proximal)</div>
+          <div class="doppler-value">86 cm/s <span class="trend-badge trend-stable">↑ Up</span></div>
+          <div class="doppler-prev">Previously: 82 cm/s</div>
+          <div class="doppler-bar"><div class="doppler-bar-fill" style="width: 86%"></div></div>
+        </div>
+        <div class="doppler-item">
+          <div class="doppler-label">TIPS Shunt (Mid)</div>
+          <div class="doppler-value">101 cm/s <span class="trend-badge trend-down">↓ Down</span></div>
+          <div class="doppler-prev">Previously: 112 cm/s</div>
+          <div class="doppler-bar"><div class="doppler-bar-fill" style="width: 90%"></div></div>
+        </div>
+        <div class="doppler-item">
+          <div class="doppler-label">TIPS Shunt (Distal/RHV) 🚨</div>
+          <div class="doppler-value" style="color: var(--color-error);">80.1 cm/s <span class="trend-badge trend-down">↓↓ Critical</span></div>
+          <div class="doppler-prev">Previously: 163 cm/s — 51% Drop!</div>
+          <div class="doppler-bar"><div class="doppler-bar-fill" style="width: 49%; background: linear-gradient(90deg, var(--color-error), var(--color-warning));"></div></div>
+        </div>
+        <div class="doppler-item">
+          <div class="doppler-label">Right Hepatic Vein</div>
+          <div class="doppler-value" style="color: var(--color-warning);">85 cm/s <span class="trend-badge trend-down">↓↓ -55%</span></div>
+          <div class="doppler-prev">Previously: 187 cm/s</div>
+          <div class="doppler-bar"><div class="doppler-bar-fill" style="width: 45%; background: linear-gradient(90deg, var(--color-warning), var(--color-gold));"></div></div>
+        </div>
+        <div class="doppler-item">
+          <div class="doppler-label">Hepatic Artery</div>
+          <div class="doppler-value">108 cm/s <span class="trend-badge trend-stable">✓ Normal</span></div>
+          <div class="doppler-prev">Resistive Index: 0.8</div>
+          <div class="doppler-bar"><div class="doppler-bar-fill" style="width: 68%"></div></div>
+        </div>
+        <div class="doppler-item">
+          <div class="doppler-label">Inferior Vena Cava</div>
+          <div class="doppler-value" style="color: var(--color-success);">Normal <span class="trend-badge" style="background: oklch(0.55 0.15 145 / 0.15); color: var(--color-success);">✓ Good</span></div>
+          <div class="doppler-prev">Normal waveform</div>
+          <div class="doppler-bar"><div class="doppler-bar-fill" style="width: 100%; background: var(--color-success);"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INNOVATIONS - ART OF THE POSSIBLE ==================== -->
+<section class="section innovations-section" id="innovations" aria-labelledby="innovations-heading">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Art of the Possible</div>
+      <h2 class="section-title" id="innovations-heading">
+        The <span class="highlight">Web of Innovation</span>
+      </h2>
+      <p class="section-desc">
+        From cutting-edge stem cell biologics to AI-powered prognostics, from ancient 
+        earth minerals to next-generation TIPS devices — the frontier of human medicine 
+        offers Joel a remarkable constellation of potential pathways.
+      </p>
+    </div>
+
+    <div class="innovations-grid">
+
+      <!-- 1. Stem Cells -->
+      <div class="innovation-card stem-cells fade-in">
+        <div class="innovation-number">01</div>
+        <div class="innovation-icon">
+          <i data-lucide="dna" width="24" height="24"></i>
+        </div>
+        <div class="innovation-subtitle">Regenerative Medicine</div>
+        <h3 class="innovation-title">Stem Cell Therapy for Liver Cirrhosis</h3>
+        <p class="innovation-body">
+          Mesenchymal Stem Cells (MSCs) have shown remarkable potential in liver cirrhosis, 
+          with international literature showing 60–80% quality-of-life improvement in 
+          randomized trials. MSCs work through a "paracrine effect" — secreting healing 
+          growth factors, reducing fibrosis via MMP enzymes, modulating inflammatory T-cells 
+          and macrophages, and replacing damaged hepatocytes. For Joel, MSC therapy could 
+          address the root cause: the fibrotic liver architecture driving all secondary conditions.
+        </p>
+        <div class="innovation-tags">
+          <span class="innovation-tag">MSC Infusion</span>
+          <span class="innovation-tag">RRG.bio</span>
+          <span class="innovation-tag">Anti-Fibrotic</span>
+          <span class="innovation-tag">Hepatocyte Regen</span>
+        </div>
+      </div>
+
+      <!-- 2. Next-Gen TIPS -->
+      <div class="innovation-card tips fade-in">
+        <div class="innovation-number">02</div>
+        <div class="innovation-icon">
+          <i data-lucide="activity" width="24" height="24"></i>
+        </div>
+        <div class="innovation-subtitle">Interventional Radiology</div>
+        <h3 class="innovation-title">TIPS Revision & Next-Gen Stent Technology</h3>
+        <p class="innovation-body">
+          Joel's distal TIPS velocity dropped 51% — from 163 to 80.1 cm/s. TIPS revision 
+          (angioplasty or stent-assisted) carries a 94% technical success rate and can be 
+          performed as an outpatient procedure. The new BD Liverty™ TIPS Stent Graft (CE 
+          Mark approved April 2026) represents next-generation adjustable shunt technology, 
+          specifically designed to improve outcomes in patients like Joel. Urgent IR consultation 
+          is the immediate priority.
+        </p>
+        <div class="innovation-tags">
+          <span class="innovation-tag">Outpatient IR</span>
+          <span class="innovation-tag">BD Liverty™</span>
+          <span class="innovation-tag">Angioplasty</span>
+          <span class="innovation-tag">94% Success Rate</span>
+        </div>
+      </div>
+
+      <!-- 3. Mitochondrial Medicine -->
+      <div class="innovation-card mitochondria fade-in">
+        <div class="innovation-number">03</div>
+        <div class="innovation-icon">
+          <i data-lucide="zap" width="24" height="24"></i>
+        </div>
+        <div class="innovation-subtitle">Cellular Energy</div>
+        <h3 class="innovation-title">Mitochondrial Rescue & NAD+ Therapy</h3>
+        <p class="innovation-body">
+          Liver cirrhosis involves profound mitochondrial dysfunction in hepatocytes. 
+          Research from the University of Pennsylvania shows NAD+ precursors (Nicotinamide 
+          Riboside — NR) directly enhance mitochondrial redox metabolism in the regenerating 
+          liver — independently of sirtuins. MitoQ (mitochondria-targeted CoQ10) reduces 
+          oxidative damage and hepatic fat accumulation. Combined NAD+/pterostilbene therapy 
+          (Elysium/MIT research) significantly reduces liver inflammation markers. For Joel, 
+          this represents a foundational cellular energy restoration strategy.
+        </p>
+        <div class="innovation-tags">
+          <span class="innovation-tag">NAD+ / NR</span>
+          <span class="innovation-tag">MitoQ</span>
+          <span class="innovation-tag">CoQ10</span>
+          <span class="innovation-tag">SIRT3 Pathway</span>
+        </div>
+      </div>
+
+      <!-- 4. ANS / PhysioPS -->
+      <div class="innovation-card ans fade-in">
+        <div class="innovation-number">04</div>
+        <div class="innovation-icon">
+          <i data-lucide="brain" width="24" height="24"></i>
+        </div>
+        <div class="innovation-subtitle">Autonomic Nervous System</div>
+        <h3 class="innovation-title">ANS Testing & Optimization via PhysioPS</h3>
+        <p class="innovation-body">
+          60–70% of cirrhosis patients have clinically significant autonomic dysfunction — 
+          reduced HRV is a confirmed hallmark of cirrhosis and an independent predictor of 
+          mortality. PhysioPS.ai performs non-invasive, 15-minute comprehensive ANS assessment 
+          measuring parasympathetic and sympathetic activity independently and simultaneously. 
+          This data guides therapy optimization, reveals hidden cardiovascular risk, and 
+          quantifies treatment response. For Joel, ANS testing is both a diagnostic and 
+          prognostic tool that should happen immediately.
+        </p>
+        <div class="innovation-tags">
+          <span class="innovation-tag">PhysioPS.ai</span>
+          <span class="innovation-tag">HRV Analysis</span>
+          <span class="innovation-tag">P&S Monitoring</span>
+          <span class="innovation-tag">Non-Invasive</span>
+        </div>
+      </div>
+
+      <!-- 5. Fulvic Humic Acid -->
+      <div class="innovation-card fulvic fade-in">
+        <div class="innovation-number">05</div>
+        <div class="innovation-icon">
+          <i data-lucide="leaf" width="24" height="24"></i>
+        </div>
+        <div class="innovation-subtitle">Ancient Earth Medicine</div>
+        <h3 class="innovation-title">Fulvic & Humic Acid — Cellular Detox & Mineral Delivery</h3>
+        <p class="innovation-body">
+          Fulvic acid is a naturally occurring compound proven safe for human liver and kidneys.
+          Its ultra-low molecular weight enables deep cellular penetration, transporting minerals
+          and nutrients directly to damaged hepatocytes. It supports the liver's metabolic 
+          breakdown processes, decongests the interstitium, binds and eliminates toxins (including 
+          heavy metals), provides powerful antioxidant protection, and enhances all nutrient 
+          bioavailability. For a compromised liver like Joel's, fulvic acid reduces the metabolic
+          burden while enhancing cellular repair signals.
+        </p>
+        <div class="innovation-tags">
+          <span class="innovation-tag">Liver Safe</span>
+          <span class="innovation-tag">Cellular Penetration</span>
+          <span class="innovation-tag">Detox Support</span>
+          <span class="innovation-tag">Anti-Inflammatory</span>
+        </div>
+      </div>
+
+      <!-- 6. Gut Microbiome / FMT -->
+      <div class="innovation-card microbiome fade-in">
+        <div class="innovation-number">06</div>
+        <div class="innovation-icon">
+          <i data-lucide="shield" width="24" height="24"></i>
+        </div>
+        <div class="innovation-subtitle">Gut-Liver Axis</div>
+        <h3 class="innovation-title">Microbiome Restoration & FMT Therapy</h3>
+        <p class="innovation-body">
+          The gut-liver-brain axis is central to cirrhosis pathology. Dysbiosis drives hepatic 
+          encephalopathy (HE) by producing excess ammonia. Fecal Microbiota Transplantation (FMT) 
+          has been shown to safely improve liver function, reduce pro-inflammatory cytokines, 
+          improve HE outcomes, and restore intestinal barrier integrity. Combined with rifaximin 
+          and lactulose (gold standard), personalized microbiome-focused therapy represents a 
+          transformative frontier. Probiotics and targeted prebiotics complement this approach.
+        </p>
+        <div class="innovation-tags">
+          <span class="innovation-tag">FMT</span>
+          <span class="innovation-tag">Rifaximin</span>
+          <span class="innovation-tag">Probiotics</span>
+          <span class="innovation-tag">HE Prevention</span>
+        </div>
+      </div>
+
+      <!-- 7. Exosome Therapy — Featured Wide -->
+      <div class="innovation-card exosomes featured-wide fade-in">
+        <div class="featured-wide-content">
+          <div class="innovation-number">07</div>
+          <div class="innovation-icon">
+            <i data-lucide="sparkles" width="24" height="24"></i>
+          </div>
+          <div class="innovation-subtitle">Cell-Free Regenerative Medicine</div>
+          <h3 class="innovation-title">Exosome Therapy — The Next Frontier in Liver Regeneration</h3>
+          <p class="innovation-body">
+            Exosomes are nanoscale biological vesicles secreted by stem cells, carrying 
+            proteins, microRNAs, and growth factors — the healing signals without the cells themselves.
+            This "cell-free" approach offers the regenerative power of stem cells with improved safety 
+            (no uncontrolled cell growth), better tissue penetration, lower immunogenicity, and easier 
+            delivery. For liver fibrosis specifically, exosomes can reduce hepatic stellate cell 
+            activation (limiting collagen/scar production), stimulate hepatocyte regeneration, modulate 
+            chronic inflammation, and support vascular repair within the liver. Research shows reduced 
+            fibrosis markers and improved liver enzymes in preclinical models. While not yet in clinical 
+            trials for liver fibrosis, this is an area of intense research activity where Joel's case 
+            could benefit from participation in emerging protocols.
+          </p>
+          <div class="innovation-tags" style="margin-top: var(--space-5);">
+            <span class="innovation-tag">Cell-Free Therapy</span>
+            <span class="innovation-tag">MSC-Derived</span>
+            <span class="innovation-tag">Anti-Fibrotic</span>
+            <span class="innovation-tag">IV Delivery</span>
+            <span class="innovation-tag">No Tumor Risk</span>
+            <span class="innovation-tag">Emerging Protocol</span>
+          </div>
+        </div>
+        <div class="featured-wide-visual">
+          <div class="molecule-visual">
+            <div class="molecule-orbit mol-orbit-3">
+              <div class="molecule-node mol-node-purple"></div>
+            </div>
+            <div class="molecule-orbit mol-orbit-2">
+              <div class="molecule-node mol-node-gold"></div>
+            </div>
+            <div class="molecule-orbit mol-orbit-1">
+              <div class="molecule-node mol-node-teal"></div>
+            </div>
+            <div class="molecule-center">Exosome<br>Vesicle</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+              <span style="font-size: var(--text-sm); color: var(--color-text-muted);">Fibrosis Reduction</span>
+              <span style="font-size: var(--text-sm); font-weight: 700; color: var(--color-success);">Significant</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+              <span style="font-size: var(--text-sm); color: var(--color-text-muted);">Immunogenicity Risk</span>
+              <span style="font-size: var(--text-sm); font-weight: 700; color: var(--color-primary);">Very Low</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+              <span style="font-size: var(--text-sm); color: var(--color-text-muted);">Tissue Penetration</span>
+              <span style="font-size: var(--text-sm); font-weight: 700; color: var(--color-gold);">Superior</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+              <span style="font-size: var(--text-sm); color: var(--color-text-muted);">Tumor Formation Risk</span>
+              <span style="font-size: var(--text-sm); font-weight: 700; color: var(--color-success);">None Confirmed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. AI + Medicine -->
+      <div class="innovation-card ai-medicine fade-in">
+        <div class="innovation-number">08</div>
+        <div class="innovation-icon">
+          <i data-lucide="cpu" width="24" height="24"></i>
+        </div>
+        <div class="innovation-subtitle">Precision Medicine</div>
+        <h3 class="innovation-title">AI-Powered TIPS Prognosis & Personalized Treatment</h3>
+        <p class="innovation-body">
+          The MultiTIPS framework (arXiv 2025) uses multimodal AI combining radiomics, 
+          clinical data, and CT imaging to predict post-TIPS outcomes including portal 
+          pressure gradients and hepatic encephalopathy risk. AI-based ECG analysis can 
+          enhance liver-related outcome prediction. Computational fluid dynamic models 
+          now predict portal pressure after TIPS with r=0.93 correlation to in-vivo data, 
+          guiding optimal stent diameter selection. These tools can guide Joel's 
+          personalized treatment plan with unprecedented precision.
+        </p>
+        <div class="innovation-tags">
+          <span class="innovation-tag">MultiTIPS AI</span>
+          <span class="innovation-tag">Radiomics</span>
+          <span class="innovation-tag">CFD Modeling</span>
+          <span class="innovation-tag">Precision IR</span>
+        </div>
+      </div>
+
+      <!-- 9. Partial Splenic Embolization -->
+      <div class="innovation-card tips fade-in" style="--card-color-a: #dd6974; --card-color-b: #f59542;">
+        <div class="innovation-number">09</div>
+        <div class="innovation-icon" style="background: oklch(0.6 0.18 15 / 0.15); color: #dd6974;">
+          <i data-lucide="target" width="24" height="24"></i>
+        </div>
+        <div class="innovation-subtitle" style="color: #dd6974;">Spleen Management</div>
+        <h3 class="innovation-title">Partial Splenic Artery Embolization (PSE)</h3>
+        <p class="innovation-body">
+          For Joel's massively enlarged 26.2 cm spleen, Partial Splenic Embolization offers 
+          a targeted endovascular approach to reduce spleen size and hypersplenism WITHOUT 
+          splenectomy. PSE selectively reduces splenic blood flow, decreasing size and 
+          improving platelet/blood counts. Used alongside TIPS, PSE can address hypersplenism
+          while preserving immune function. With adequate antibiotic prophylaxis and controlled 
+          volume, complications are significantly reduced. This could meaningfully reduce Joel's 
+          abdominal burden and improve hematologic parameters.
+        </p>
+        <div class="innovation-tags" style="--card-color-a: #dd6974;">
+          <span class="innovation-tag">No Splenectomy</span>
+          <span class="innovation-tag">Endovascular</span>
+          <span class="innovation-tag">Hypersplenism Relief</span>
+          <span class="innovation-tag">PSE Protocol</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RESEARCH HIGHLIGHTS ==================== -->
+<section class="section research-section" id="research" aria-labelledby="research-heading">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Scientific Evidence</div>
+      <h2 class="section-title" id="research-heading">
+        From the <span class="highlight">Research Frontier</span>
+      </h2>
+      <p class="section-desc">
+        Key published studies, arXiv preprints, and clinical findings that directly inform 
+        Joel's path forward — drawn from NIH, arXiv, PubMed, and leading medical journals.
+      </p>
+    </div>
+
+    <div class="research-grid fade-in">
+
+      <div class="research-card">
+        <div class="research-source"><span class="research-source-badge">arXiv 2025</span></div>
+        <h4 class="research-card-title">MultiTIPS: Multimodal AI Framework for Post-TIPS Prognosis</h4>
+        <p class="research-card-excerpt">First public multi-center dataset for TIPS prognosis. Novel AI framework predicts survival, portal pressure gradient (PPG), and overt hepatic encephalopathy (OHE) — enabling personalized treatment for TIPS patients like Joel with unprecedented accuracy.</p>
+        <div class="research-relevance">Direct relevance: AI-guided TIPS revision planning for Joel's stenosis</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-source"><span class="research-source-badge">PubMed 2024</span></div>
+        <h4 class="research-card-title">TIPS Check & Revision in Outpatient Setting: 94% Technical Success</h4>
+        <p class="research-card-excerpt">Study of 40 patients showing TIPS revision is safe, effective, and can be performed outpatient. 94% technical success, one-year patency ~57%, zero major complications, minimal recovery time (1-2 hours). Angioplasty alone sufficient in 83% of cases.</p>
+        <div class="research-relevance">Direct relevance: Joel's distal TIPS needs urgent revision evaluation</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-source"><span class="research-source-badge">JCI Insight 2021</span></div>
+        <h4 class="research-card-title">NAD+ (Nicotinamide Riboside) Enhances Liver Regeneration via Mitochondrial Redox</h4>
+        <p class="research-card-excerpt">University of Pennsylvania study: NAD+ precursor NR directly enhances mitochondrial metabolism in regenerating liver, improving oxygen consumption and glucose output in hepatocytes. Effect is independent of and additive with SIRT1 activity — a foundational mechanism.</p>
+        <div class="research-relevance">Relevance: NAD+ supplementation protocol for Joel's hepatocyte support</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-source"><span class="research-source-badge">NMN.com / UPenn 2026</span></div>
+        <h4 class="research-card-title">SIRT3 is Critical for Liver Regeneration — NAD+ Rescues Function</h4>
+        <p class="research-card-excerpt">Loss of mitochondrial sirtuin SIRT3 impairs liver regeneration. NAD+ precursor nicotinamide riboside can regenerate the liver independently of SIRT3 deficiency, revealing a powerful bypass mechanism. Published June 2026.</p>
+        <div class="research-relevance">Relevance: Joel's cirrhotic liver has SIRT3 deficiency — NAD+ is the bypass</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-source"><span class="research-source-badge">PMC / Frontiers 2025</span></div>
+        <h4 class="research-card-title">HRV Consistently Reduced in Chronic Liver Disease — Inverse Correlation with Severity</h4>
+        <p class="research-card-excerpt">Comprehensive analysis confirms autonomic dysfunction is near-universal in CLD patients. HRV inversely correlates with liver disease severity. Low HRV is an independent predictor of mortality in cirrhosis. ANS monitoring is now emerging as essential clinical metric.</p>
+        <div class="research-relevance">Relevance: PhysioPS ANS testing should be immediate priority for Joel</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-source"><span class="research-source-badge">ScienceDirect 2025</span></div>
+        <h4 class="research-card-title">FMT Restores Gut Barrier, Reduces Inflammation in Cirrhosis</h4>
+        <p class="research-card-excerpt">FMT (fecal microbiota transplant) was safe and well-tolerated regardless of delivery route or number of doses in cirrhosis patients. Targets intestinal dysbiosis, restores barrier integrity, reduces pro-inflammatory cytokines, and improves hepatic encephalopathy outcomes.</p>
+        <div class="research-relevance">Relevance: Microbiome restoration protocol to reduce Joel's HE risk</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-source"><span class="research-source-badge">Stem Cell Network 2025</span></div>
+        <h4 class="research-card-title">Morphocell ReLiver® — Stem Cell-Derived Engineered Liver Tissue</h4>
+        <p class="research-card-excerpt">Morphocell Technologies pioneering off-the-shelf stem cell-derived liver tissue (ReLiver®) to temporarily restore liver function while allowing native regeneration. First-in-human trial expected within 2 years. Over 1,200 patients received hPSC-derived therapies with only 1 confirmed tumor.</p>
+        <div class="research-relevance">Relevance: Joel may qualify for ReLiver clinical trial — transformative potential</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-source"><span class="research-source-badge">BD / Evtoday 2026</span></div>
+        <h4 class="research-card-title">BD Liverty™ TIPS Stent Graft — CE Mark Approved April 2026</h4>
+        <p class="research-card-excerpt">Next-generation adjustable TIPS stent graft, CE Mark approved April 2026 for portal hypertension management in Europe. Designed to expand treatment options for cirrhosis patients with complications. Represents newest innovation in TIPS shunt technology available today.</p>
+        <div class="research-relevance">Relevance: Next-gen option for Joel's TIPS revision with superior technology</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-source"><span class="research-source-badge">Radiology RSNA 1997 / Current</span></div>
+        <h4 class="research-card-title">Enlarged Abdominal Lymph Nodes in End-Stage Cirrhosis: Benign in 99%</h4>
+        <p class="research-card-excerpt">Study of 507 transplant candidates: 50% had enlarged abdominal lymph nodes. Histologic evaluation showed benign nodal hyperplasia in 251 patients and malignant neoplasm in only 2. Joel's 1.7cm porta hepatis node is likely benign reactive hyperplasia — but requires surveillance.</p>
+        <div class="research-relevance">Relevance: Joel's lymph node finding is reassuring but must be monitored</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TIMELINE OF HOPE ==================== -->
+<section class="section hope-section" id="hope" aria-labelledby="hope-heading">
+  <div class="container-narrow">
+    <div class="section-header centered">
+      <div class="section-label">The Path Forward</div>
+      <h2 class="section-title" id="hope-heading">
+        <span class="highlight">∞</span> The Infinite Possibility
+      </h2>
+      <p class="section-desc">
+        The sequence of interventions from immediate priorities to longer-horizon regenerative
+        possibilities — based on the best available evidence and frontier science.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Immediate — Now</div>
+        <h3 class="timeline-title">TIPS Revision Evaluation</h3>
+        <p class="timeline-body">Joel's distal shunt velocity has dropped 51% to 80.1 cm/s. This requires urgent evaluation by an interventional radiologist experienced in TIPS management. Outpatient angioplasty with 94% technical success can restore shunt patency. The new BD Liverty™ stent graft represents the most advanced option available. Every day of delay increases portal hypertension risk.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Immediate — Week 1</div>
+        <h3 class="timeline-title">ANS Testing via PhysioPS</h3>
+        <p class="timeline-body">Schedule a comprehensive 15-minute non-invasive ANS assessment to quantify Joel's parasympathetic and sympathetic nervous system state. This data will guide medication optimization, predict surgical risk, and establish a baseline for tracking improvements. Given that 60-70% of cirrhosis patients have significant ANS dysfunction, this test may reveal critical hidden risk factors.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--color-gold); box-shadow: 0 0 12px var(--color-gold);"></div>
+        <div class="timeline-phase" style="color: var(--color-gold);">Short-Term — Month 1-3</div>
+        <h3 class="timeline-title">Foundational Regenerative Protocol</h3>
+        <p class="timeline-body">Begin a multi-pronged cellular support protocol: NAD+/NR supplementation for mitochondrial energy restoration, MitoQ for hepatocyte oxidative protection, fulvic/humic acid for cellular detox and mineral delivery, optimized rifaximin + lactulose + probiotics for gut-liver axis management, and HRV-guided vagal toning exercises. RRG.bio consultation for biologics access.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--color-gold); box-shadow: 0 0 12px var(--color-gold);"></div>
+        <div class="timeline-phase" style="color: var(--color-gold);">Medium-Term — Month 3-6</div>
+        <h3 class="timeline-title">Stem Cell Therapy Consultation & Treatment</h3>
+        <p class="timeline-body">Consult with a leading MSC therapy center experienced in liver cirrhosis. Mesenchymal stem cell infusion — with its proven anti-fibrotic, anti-inflammatory, and hepatocyte-regenerating effects — could begin addressing the underlying structural damage. RRG.bio's GMP/GTP-compliant, FDA-registered biologics laboratory represents a key partner in this phase.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: #a86fdf; box-shadow: 0 0 12px #a86fdf;"></div>
+        <div class="timeline-phase" style="color: #a86fdf;">Longer-Term — Month 6+</div>
+        <h3 class="timeline-title">Advanced Regenerative & Emerging Protocols</h3>
+        <p class="timeline-body">Evaluate eligibility for exosome therapy trials, Morphocell ReLiver® clinical study participation, and FMT protocols for hepatic encephalopathy prevention. Monitor spleen response — if hypersplenism progresses, evaluate partial splenic artery embolization. Use AI-powered prognostic tools (MultiTIPS) to continuously optimize the treatment plan based on outcomes data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== FINAL CTA ==================== -->
+<section class="section final-cta" aria-labelledby="final-cta-heading">
+  <div class="container-narrow">
+    <h2 class="final-cta-title" id="final-cta-heading">
+      If You Have the Knowledge to Help Joel —<br>
+      <span style="background: linear-gradient(135deg, var(--color-primary), var(--color-gold)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        The World is Watching.
+      </span>
+    </h2>
+    <p class="final-cta-text">
+      You may be the hepatologist who knows the right TIPS revision technique. 
+      The stem cell researcher whose protocol could restore Joel's liver. The innovator 
+      whose technology changes everything. Whatever your expertise — if you see a path 
+      forward, please reach out. Every connection matters. Every conversation could be 
+      the one that changes Joel's life.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:ben.oleary@thingktangk.com?subject=Joel%20Bedard%20-%20I%20Can%20Help&body=I%20have%20reviewed%20Joel's%20case%20and%20believe%20I%20can%20contribute%20in%20the%20following%20way:" class="btn-primary">
+        <i data-lucide="send" width="18" height="18"></i>
+        Email Us — I Can Help
+      </a>
+      <a href="#innovations" class="btn-secondary">
+        <i data-lucide="search" width="18" height="18"></i>
+        Review the Innovations
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p class="footer-text">
+    This website was created by Nirmata Holdings on behalf of Joel Bedard and his family and partners,
+    as an urgent outreach to the global medical and scientific community. All medical information is 
+    drawn from Joel's authenticated diagnostic reports and published peer-reviewed literature.
+    We are seeking qualified medical professionals and researchers for consultation — not providing 
+    medical advice. <br><br>
+    <strong style="color: var(--color-text-muted);">Mission: Joel Bedard © 2026 — Nirmata Holdings</strong>
+  </p>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// Generate stars
+(function() {
+  const container = document.getElementById('stars-container');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --dur: ${Math.random() * 4 + 2}s;
+      --delay: ${Math.random() * 5}s;
+      --min-op: ${Math.random() * 0.2};
+      --max-op: ${Math.random() * 0.7 + 0.3};
+    `;
+    container.appendChild(star);
+  }
+})();
+
+// Animate doppler bars on scroll
+(function() {
+  const bars = document.querySelectorAll('.doppler-bar-fill');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const target = entry.target;
+        const width = target.style.width;
+        target.style.width = '0';
+        requestAnimationFrame(() => {
+          setTimeout(() => { target.style.width = width; }, 50);
+        });
+        observer.unobserve(target);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(bar => observer.observe(bar));
+})();
+
+// Initialize Lucide icons
+lucide.createIcons();
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  if (window.scrollY > 50) {
+    nav.style.boxShadow = '0 4px 30px oklch(0 0 0 / 0.3)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const observerOptions = { rootMargin: '-40% 0px -40% 0px' };
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+      });
+    }
+  });
+}, observerOptions);
+sections.forEach(s => sectionObserver.observe(s));
+
+// Hamburger menu
+document.getElementById('hamburger').addEventListener('click', () => {
+  const links = document.querySelector('.nav-links');
+  const isVisible = links.style.display === 'flex';
+  links.style.display = isVisible ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'absolute';
+  links.style.top = '100%';
+  links.style.left = '0';
+  links.style.right = '0';
+  links.style.background = 'oklch(0.06 0.02 230 / 0.97)';
+  links.style.padding = '1rem 2rem 2rem';
+  links.style.backdropFilter = 'blur(20px)';
+  links.style.borderBottom = '1px solid var(--color-border)';
+});
+</script>
+</body>
+</html>
